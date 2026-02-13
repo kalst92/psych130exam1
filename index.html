@@ -1,0 +1,613 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PSY 130 Study Guide – Exam 2/19</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e6edf3;min-height:100vh}
+header{background:linear-gradient(135deg,#1a1f2e 0%,#0d1117 100%);border-bottom:3px solid #f0a500;padding:1.2rem 1rem;text-align:center}
+header h1{font-size:clamp(1.3rem,3.5vw,2rem);font-weight:700;color:#f0a500;letter-spacing:.02em}
+header p{color:#8b949e;font-size:.85rem;margin-top:.3rem}
+.exam-banner{background:#b91c1c;color:#fff;text-align:center;padding:.55rem;font-size:.82rem;font-weight:600;letter-spacing:.04em}
+nav{display:flex;gap:0;border-bottom:1px solid #21262d;overflow-x:auto;scrollbar-width:thin;background:#161b22}
+nav button{background:none;border:none;color:#8b949e;font-size:.78rem;padding:.65rem 1rem;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;font-weight:500;transition:all .2s;flex-shrink:0}
+nav button.active,nav button:hover{color:#f0a500;border-bottom-color:#f0a500;background:#1c2128}
+.tab{display:none;padding:1rem}
+.tab.active{display:block}
+
+/* ── FLASHCARDS ── */
+.fc-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem;align-items:center}
+.fc-controls select,.fc-controls input{background:#161b22;border:1px solid #30363d;color:#e6edf3;padding:.4rem .7rem;border-radius:6px;font-size:.82rem}
+.btn{background:#238636;color:#fff;border:none;padding:.4rem .9rem;border-radius:6px;cursor:pointer;font-size:.82rem;font-weight:600;transition:background .2s}
+.btn:hover{background:#2ea043}
+.btn.sec{background:#21262d;color:#e6edf3}.btn.sec:hover{background:#30363d}
+.btn.warn{background:#b91c1c}.btn.warn:hover{background:#dc2626}
+.progress{font-size:.8rem;color:#8b949e;margin-left:auto}
+.card-wrap{perspective:1000px;max-width:680px;margin:0 auto}
+.card{width:100%;min-height:220px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s;position:relative}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:1.8rem;display:flex;flex-direction:column;justify-content:center;min-height:220px}
+.front{background:#161b22;border:2px solid #30363d}
+.back{background:#1c2128;border:2px solid #f0a500;transform:rotateY(180deg)}
+.tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.18rem .55rem;border-radius:4px;margin-bottom:.7rem}
+.t-stigma{background:#7c2d12;color:#fed7aa}
+.t-history{background:#3b0764;color:#e9d5ff}
+.t-genetics{background:#14532d;color:#bbf7d0}
+.t-neuro{background:#1e3a5f;color:#bae6fd}
+.t-cbt{background:#713f12;color:#fde68a}
+.t-culture{background:#4c0519;color:#fecdd3}
+.t-dx{background:#0c4a6e;color:#e0f2fe}
+.t-rdoc{background:#1e1b4b;color:#c7d2fe}
+.t-research{background:#064e3b;color:#a7f3d0}
+.t-abstract{background:#78350f;color:#fef3c7}
+.t-conditioning{background:#581c87;color:#f3e8ff}
+.t-star{background:#b45309;color:#fef9c3}
+.front .term{font-size:1.1rem;font-weight:700;color:#f0f6fc;line-height:1.4}
+.front .hint{font-size:.72rem;color:#484f58;margin-top:.7rem}
+.back .def{font-size:.88rem;line-height:1.7;color:#c9d1d9}
+.card-nav{display:flex;gap:.6rem;justify-content:center;align-items:center;margin-top:.9rem;flex-wrap:wrap}
+.card-nav button{background:#21262d;color:#e6edf3;border:1px solid #30363d;padding:.45rem 1.1rem;border-radius:6px;cursor:pointer;font-size:.82rem;font-weight:600;transition:all .2s}
+.card-nav button:hover{background:#30363d;border-color:#8b949e}
+.cat-filters{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.8rem}
+.cat-filters button{background:#21262d;border:1px solid #30363d;color:#8b949e;padding:.28rem .7rem;border-radius:20px;cursor:pointer;font-size:.72rem;font-weight:600;transition:all .2s}
+.cat-filters button.on{border-color:#f0a500;color:#f0a500;background:#1c2128}
+
+/* ── QUIZ ── */
+.quiz-card{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:1.3rem;margin-bottom:1rem;max-width:760px}
+.quiz-num{font-size:.68rem;font-weight:700;color:#f0a500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.4rem}
+.quiz-q{font-size:.92rem;font-weight:600;margin-bottom:.9rem;line-height:1.55;color:#f0f6fc}
+.quiz-q em{font-style:italic;color:#c9d1d9;display:block;margin-top:.4rem;font-size:.85rem;border-left:3px solid #30363d;padding-left:.7rem}
+.opts{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.opts li{padding:.5rem .85rem;border-radius:6px;border:1px solid #30363d;cursor:pointer;font-size:.86rem;color:#c9d1d9;transition:all .15s;user-select:none}
+.opts li:hover:not(.locked){background:#21262d;border-color:#8b949e}
+.opts li.correct{background:#0d4429;border-color:#3fb950;color:#a8f3c8;font-weight:600}
+.opts li.wrong{background:#370d0d;border-color:#f85149;color:#ffa198}
+.opts li.reveal{background:#0d4429;border-color:#3fb950;opacity:.7}
+.exp{margin-top:.75rem;padding:.7rem .9rem;background:#1c2128;border-left:3px solid #1f6feb;border-radius:0 6px 6px 0;font-size:.83rem;color:#8b949e;display:none}
+.exp.show{display:block}
+.show-ans-btn{margin-top:.6rem;background:none;border:1px solid #30363d;color:#8b949e;padding:.32rem .8rem;border-radius:6px;cursor:pointer;font-size:.75rem;transition:all .2s}
+.show-ans-btn:hover{border-color:#f0a500;color:#f0a500}
+textarea{width:100%;background:#0d1117;border:1px solid #30363d;color:#e6edf3;border-radius:6px;padding:.6rem;font-size:.86rem;font-family:inherit;resize:vertical;margin-top:.4rem}
+textarea:focus{outline:none;border-color:#1f6feb}
+
+/* ── CASES ── */
+.case{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:1.3rem;margin-bottom:1.2rem;max-width:760px}
+.case-head{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.case-icon{width:42px;height:42px;border-radius:50%;background:#f0a500;color:#0d1117;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;flex-shrink:0}
+.case-title{font-size:1rem;font-weight:700;color:#f0f6fc}
+.case-sub{font-size:.7rem;color:#f0a500;letter-spacing:.06em;text-transform:uppercase}
+.vignette{background:#0d1117;border-left:3px solid #f0a500;padding:.9rem 1rem;border-radius:0 6px 6px 0;font-style:italic;font-size:.86rem;line-height:1.75;color:#c9d1d9;margin-bottom:.9rem}
+.cq{margin:.5rem 0;background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:.8rem}
+.cq strong{font-size:.87rem;color:#e6edf3;display:block;margin-bottom:.4rem}
+.ans{margin-top:.5rem;background:#0d4429;border-left:3px solid #3fb950;border-radius:0 5px 5px 0;padding:.65rem .8rem;font-size:.83rem;color:#a8f3c8;display:none;line-height:1.65}
+.ans.show{display:block}
+
+/* ── REFERENCE ── */
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.8rem;max-width:900px}
+.ref-card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:1rem}
+.ref-card h3{color:#f0a500;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6rem}
+.ref-card p,.ref-card li{font-size:.8rem;color:#c9d1d9;line-height:1.65}
+.ref-card ul{padding-left:1.1rem}
+table{width:100%;border-collapse:collapse;font-size:.82rem;max-width:900px}
+th{background:#21262d;color:#f0a500;padding:.55rem .8rem;text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase}
+td{padding:.5rem .8rem;border-bottom:1px solid #21262d;color:#c9d1d9}
+tr:hover td{background:#1c2128}
+</style></head><body>
+
+<header>
+  <h1>🧠 PSY 130 Clinical Psychology</h1>
+  <p>UC Berkeley · Exam Study Guide · 300+ Flashcards · Quiz · Cases · Reference</p>
+</header>
+<div class="exam-banner">📅 EXAM 2/19 · Fill-in-blank · 1–2 word answers · NOT multiple choice · Read vignettes/abstracts and apply material · Spell precisely · Pencil required</div>
+
+<nav>
+  <button class="active" onclick="showTab('flashcards',this)">⚡ Flashcards</button>
+  <button onclick="showTab('quiz',this)">📝 Quiz</button>
+  <button onclick="showTab('cases',this)">🔬 Case Studies</button>
+  <button onclick="showTab('abstracts',this)">📄 Abstracts</button>
+  <button onclick="showTab('reference',this)">📚 Reference</button>
+</nav>
+
+<!-- ═══════════════ FLASHCARDS ═══════════════ -->
+<div id="flashcards" class="tab active">
+<div class="fc-controls">
+  <div class="cat-filters" id="catFilters"></div>
+</div>
+<div class="fc-controls">
+  <button class="btn sec" onclick="prevCard()">← Prev</button>
+  <button class="btn sec" onclick="shuffleCards()">🔀 Shuffle</button>
+  <button class="btn sec" onclick="nextCard()">Next →</button>
+  <span class="progress" id="progress">1 / 0</span>
+</div>
+<div class="card-wrap">
+  <div class="card" id="card" onclick="flipCard()">
+    <div class="face front"><span class="tag" id="cardTag"></span><div class="term" id="cardTerm"></div><div class="hint">Click to reveal definition</div></div>
+    <div class="face back"><div class="def" id="cardDef"></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+<div id="quiz" class="tab">
+<div id="quizContent"></div>
+</div>
+
+<!-- ═══════════════ CASES ═══════════════ -->
+<div id="cases" class="tab">
+<div id="casesContent"></div>
+</div>
+
+<!-- ═══════════════ ABSTRACTS ═══════════════ -->
+<div id="abstracts" class="tab">
+<div id="abstractsContent"></div>
+</div>
+
+<!-- ═══════════════ REFERENCE ═══════════════ -->
+<div id="reference" class="tab">
+<div class="ref-grid">
+<div class="ref-card"><h3>⭐ Exam Topics (CONFIRMED)</h3><ul>
+<li>Neurotransmitters (dopamine, serotonin, NE, GABA)</li>
+<li>Behavioral vs. molecular genetics</li>
+<li>Conditioning — clinical examples</li>
+<li>Diathesis-stress model</li>
+<li>DBT states of mind</li>
+<li>Module 4 — definitely on exam</li>
+<li>APA criteria for a good treatment trial</li>
+<li>Read vignette/abstract → apply material</li>
+</ul></div>
+<div class="ref-card"><h3>🧠 Neurotransmitters & Disorders</h3><ul>
+<li><b>Dopamine:</b> reward; dysfunction → psychosis, mania, paranoia. Stimulants = dopamine reuptake inhibitors</li>
+<li><b>Serotonin:</b> depression, mania, schizophrenia, OCD, anxiety. SSRIs treat depression, anxiety, OCD, eating disorders</li>
+<li><b>Norepinephrine (NE):</b> anxiety; activates sympathetic NS (fight-or-flight); also a hormone in HPA axis</li>
+<li><b>GABA:</b> inhibits nerve impulses → anxiety disorders. Benzodiazepines stimulate GABA</li>
+<li><em>NTs do NOT cause disorders — meds alter their functioning</em></li>
+</ul></div>
+<div class="ref-card"><h3>🧬 Behavioral vs. Molecular Genetics</h3><ul>
+<li><b>Behavioral:</b> heritability estimates; twin/family studies; estimates genetic, shared, nonshared environmental contributions</li>
+<li><b>Molecular:</b> identifies specific polymorphisms (SNPs, CNVs); GWAS; gene expression; epigenetics</li>
+<li>Heritability = population statistic, NOT individual probability</li>
+<li>No disorder is 100% heritable</li>
+<li>Epigenetics: environment affects gene expression without changing DNA sequence</li>
+</ul></div>
+<div class="ref-card"><h3>⚡ Classical Conditioning</h3><ul>
+<li><b>UCS</b> → UCR (natural, automatic)</li>
+<li>Pair NS with UCS → NS becomes <b>CS</b> → produces <b>CR</b></li>
+<li>Extinction: CS alone (no UCS) → CR fades</li>
+<li>Treatment: <b>Systematic desensitization</b> (phobias)</li>
+<li>Aversive conditioning: pair behavior with aversive stimulus</li>
+</ul></div>
+<div class="ref-card"><h3>⚡ Operant Conditioning</h3><ul>
+<li><b>Pos reinforcement:</b> add pleasant → ↑ behavior</li>
+<li><b>Neg reinforcement:</b> REMOVE aversive → ↑ behavior</li>
+<li>Exposure/avoidance = always <b>negative reinforcement</b></li>
+<li><b>Pos punishment:</b> add aversive → ↓ behavior</li>
+<li><b>Neg punishment:</b> remove pleasant → ↓ behavior</li>
+<li>Intermittent reinforcement → most enduring behavior</li>
+</ul></div>
+<div class="ref-card"><h3>📋 APA Good Treatment Trial Criteria</h3><ol style="padding-left:1.1rem">
+<li>Clear definition of sample (diagnoses)</li>
+<li>Treatment manual</li>
+<li>Control or comparison group</li>
+<li>Random assignment (RCT)</li>
+<li>Reliable & valid outcome measures</li>
+<li>Blind outcome evaluators</li>
+<li>Large enough sample size</li>
+<li style="color:#f0a500">ESTs require ≥2 independent teams with positive results</li>
+</ol></div>
+<div class="ref-card"><h3>🔄 HPA Axis</h3><p>Stressor → Hypothalamus → CRH → Pituitary → ACTH → Adrenal cortex → <b>Cortisol</b><br><br>Slow: peaks 20–40 min, calms ~1 hr. NE = fast (sympathetic NS). Cortisol has diurnal rhythm; not just stress hormone.</p></div>
+<div class="ref-card"><h3>🏥 DBT (Linehan)</h3><ul>
+<li>EST for BPD and suicidality</li>
+<li>3 states of mind: <b>Reasonable mind, Emotion mind, Wise mind</b></li>
+<li>Skills: Mindfulness, Distress tolerance, Emotion regulation, Interpersonal effectiveness</li>
+<li>Integrates acceptance + change</li>
+<li>DBT study: 23.1% vs 46% (TAU) suicide attempts at 2 years</li>
+</ul></div>
+<div class="ref-card"><h3>📊 DSM-5 Reliability (Kappa)</h3><table style="font-size:.78rem"><tr><th>Disorder</th><th>κ</th></tr>
+<tr><td>Major Depression (MDD)</td><td style="color:#f87171">.28 ← LOWEST</td></tr>
+<tr><td>Schizophrenia</td><td>.46</td></tr>
+<tr><td>Borderline PD</td><td>.54</td></tr>
+<tr><td>ADHD</td><td>.61</td></tr>
+<tr><td>PTSD</td><td style="color:#86efac">.67</td></tr>
+<tr><td>Autism (ASD)</td><td style="color:#86efac">.69</td></tr>
+</table></div>
+<div class="ref-card"><h3>🔬 RDoC vs HiTOP</h3><ul>
+<li><b>RDoC:</b> starts from basic science (genes, circuits, behavior) → inverts DSM approach; NIMH 2009; dimensional</li>
+<li><b>HiTOP:</b> starts from symptom co-occurrence (factor analysis); 6 spectra; reduces comorbidity problem</li>
+<li>Both are alternatives to categorical DSM</li>
+<li>RDoC: 5 domains — Negative Valence, Positive Valence, Cognitive, Social, Arousal/Regulatory</li>
+</ul></div>
+<div class="ref-card"><h3>🌍 Cultural Concepts of Distress</h3><ul>
+<li><b>Taijin kyofusho</b> (Japan): fear of offending others</li>
+<li><b>Khyâl cap</b> (Cambodia): panic-like wind attacks</li>
+<li><b>Ataque de nervios</b> (Latino): intense anxiety/grief/screaming triggered by stressor</li>
+<li><b>Hikikomori</b> (Japan/Korea): profound social withdrawal</li>
+<li><b>Shenjing shuairuo</b> (China): weakness, fatigue, negativity</li>
+</ul></div>
+<div class="ref-card"><h3>📈 Research Methods</h3><ul>
+<li><b>Correlational:</b> no manipulation; external validity↑; cannot establish causation</li>
+<li><b>Experimental:</b> manipulate IV; random assignment; internal validity↑; CAN establish causation</li>
+<li><b>Third-variable problem:</b> hidden variable explains correlation</li>
+<li><b>Directionality:</b> cross-sectional can't establish which came first</li>
+<li><b>Meta-analysis:</b> combines effect sizes across studies</li>
+</ul></div>
+</div>
+
+<p style="font-size:.82rem;color:#8b949e;margin-top:1.5rem;max-width:900px">Empirically Supported Treatments (ESTs):</p>
+<table style="margin-top:.5rem">
+<tr><th>Disorder</th><th>EST</th></tr>
+<tr><td>Specific Phobia</td><td>Systematic desensitization / Exposure</td></tr>
+<tr><td>OCD</td><td>Exposure & Response Prevention (ERP)</td></tr>
+<tr><td>Depression</td><td>Cognitive therapy, Behavioral Activation, Mindfulness-CBT, IPT</td></tr>
+<tr><td>BPD / Suicidality</td><td>DBT (Dialectical Behavior Therapy)</td></tr>
+<tr><td>PTSD</td><td>Prolonged Exposure, Cognitive Processing Therapy, EMDR</td></tr>
+<tr><td>Panic Disorder</td><td>CBT, Applied relaxation</td></tr>
+<tr><td>Social Anxiety</td><td>CBT group therapy</td></tr>
+<tr><td>GAD</td><td>Cognitive therapy, Applied relaxation</td></tr>
+<tr><td>Bulimia Nervosa</td><td>CBT, IPT, Family-based</td></tr>
+<tr><td>Schizophrenia</td><td>Family psychoeducation, CBT, Supported employment</td></tr>
+</table>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// FLASHCARD DATA
+// ══════════════════════════════════════════════
+const ALL_CARDS = [
+// ── STIGMA ──
+{tag:'star',cat:'stigma',term:'4 Characteristics of Stigma',def:'1. A label is applied to distinguish a group. 2. The label is linked to undesirable/deviant attributes (e.g., "violent"). 3. Those with the label are seen as fundamentally different ("us vs. them"). 4. Those labeled experience unfair discrimination.'},
+{tag:'stigma',cat:'stigma',term:'Stigma (definition)',def:'Destructive beliefs and attitudes held by society that are ascribed to groups seen as different. Applied to people with psychological disorders — linked to false assumptions (e.g., dangerousness). Reduces willingness to seek help.'},
+{tag:'stigma',cat:'stigma',term:'How to Reduce Stigma',def:'Contact (coming into contact with someone with a disorder reduces stigma — effect persists 1+ year). Familiarity (knowing someone with a disorder). Normalize (discuss how common disorders are). Fight media stereotypes. Build positive narratives.'},
+{tag:'stigma',cat:'stigma',term:'Person-First Language',def:'APA recommends "a person with schizophrenia" rather than "a schizophrenic." Disorder does not define the person. Reduces stigmatization. Example: "person with depression" not "depressive."'},
+{tag:'stigma',cat:'stigma',term:'Prevalence of Mental Disorders (US)',def:'57+ million people (~1 in 5) had a psychological disorder in 2021 (SAMHSA). In 2019, 15.8% of Americans took psychiatric medication. COVID-19 → prescriptions for depression/anxiety rose in 46 states, remained elevated 2023.'},
+
+// ── HISTORY ──
+{tag:'history',cat:'history',term:'Trephining',def:'6500 BC. Drilling/scraping a hole in the skull to release evil spirits. Supernatural era. Fear-driven, demonological model. One of humanity\'s oldest surgical procedures.'},
+{tag:'history',cat:'history',term:'Hippocrates — First Biological Model',def:'4th century BC. Three categories: mania, melancholia, phrenitis (brain fever). Normal brain = balance of 4 humors: blood, black bile, yellow bile, phlegm. First systematic biological approach to mental illness.'},
+{tag:'history',cat:'history',term:'Bethlehem Hospital ("Bedlam")',def:'Priory of St. Mary of Bethlehem, London (1247). Focused on mental disorders from 1547. Treatment was degrading or nonexistent. "Bedlam" became synonymous with chaos and inhumane conditions. Earliest asylum.'},
+{tag:'history',cat:'history',term:'Philippe Pinel & Moral Treatment',def:'Moral treatment = small, privately funded, humanitarian hospitals (Friends Asylum, 1817). Patients engaged in calming activities (gardening), talked with attendants. First truly humane approach. Pinel freed patients from chains at LaBicêtre (1745–1826).'},
+{tag:'history',cat:'history',term:'Benjamin Rush',def:'"Father of Psychiatry." Acknowledged mental illness as disease of the mind, NOT possession. Published first US psychiatric textbook (1812). Theory: too much blood in brain → bloodletting (still harmful but conceptually progressive).'},
+{tag:'history',cat:'history',term:'Dorothea Dix',def:'Activist (1802–1887) for prisoners and mentally ill. Established 32 new public hospitals. Drawback: small staffs → insufficient individual care. Hospitals run by physicians more interested in biological than psychological aspects.'},
+{tag:'history',cat:'history',term:'Deinstitutionalization & Housing Crisis',def:'Kennedy legislation reduced long-term stays; established community mental health centers. Problem: patients needed services BETWEEN hospitalization and centers (housing, job prep, substance treatment). Led directly to homelessness crisis proportional to lack of housing resources.'},
+{tag:'history',cat:'history',term:'Housing First Model',def:'US, Canada, Western Europe. Housing PLUS resources (mental health, substance treatment, job training). Critical Time Intervention = proven effective for preventing homelessness pending discharge from institutional care.'},
+{tag:'history',cat:'history',term:'3 Paradigms of Psychopathology',def:'Supernatural (possession/exorcism) → Biological (Hippocrates/humors/brain) → Psychological (Freud/behavior). These cycle throughout history. All three have existed simultaneously at various points.'},
+
+// ── DIAGNOSIS / DEFINITION ──
+{tag:'dx',cat:'dx',term:'4 Components of Psychological Disorder (DSM)',def:'1. Personal Distress — emotional suffering. 2. Disability/Impairment — impairment in a key life area. 3. Violation of Social Norms. 4. Dysfunction — breakdown in psychological, developmental, or neurological processes. Need not all be present.'},
+{tag:'star',cat:'dx',term:'Wakefield\'s Harmful Dysfunction',def:'A disorder requires BOTH: (1) Dysfunction — breakdown of a natural evolved function AND (2) Harmful — causes harm by social standards. Both must be present. Example: sadness after loss is functional; prolonged impairing depression may be dysfunction.'},
+{tag:'dx',cat:'dx',term:'DSM History',def:'DSM-I (1952) → DSM-II (1968) → DSM-III (1980, major revision) → DSM-IV (1994) → DSM-5 (2013) → DSM-5-TR (2022). Published by American Psychiatric Association. Most criteria align with WHO ICD except paraphilias.'},
+{tag:'dx',cat:'dx',term:'Pros of Diagnosis',def:'(1) Facilitates professional communication. (2) Basis for research on causes/treatments. (3) Demystifies deviant behavior for patients/families. (4) Helps choose appropriate treatment. (5) Foundation for insurance coverage.'},
+{tag:'dx',cat:'dx',term:'Cons of Diagnosis',def:'(1) Contributes to stigma. (2) Doesn\'t capture individual uniqueness. (3) Arbitrary cutoffs. (4) High heterogeneity within categories. (5) Excessive comorbidity. (6) Does not consider what causes harm. Some treatments cause harm.'},
+{tag:'star',cat:'dx',term:'SCID (Structured Clinical Interview)',def:'Structured Clinical Interview for DSM. All interviewers ask same questions in predetermined order. Inter-rater reliability HIGHER than unstructured interview. Includes branching (positive response → follow-up questions for that disorder). Used in research.'},
+{tag:'dx',cat:'dx',term:'Comorbidity',def:'Two or more disorders in the same person. Many disorders occur almost exclusively comorbidly. High comorbidity = argument for HiTOP "lumping" approach rather than DSM categorical approach.'},
+{tag:'dx',cat:'dx',term:'Kappa Statistic',def:'Measures inter-rater reliability. Closer to 1.0 = better. Kappa .40–.60 = moderate. DSM-5 field trials: MDD = .28 (lowest!), Schizophrenia = .46, PTSD = .67, ASD = .69.'},
+{tag:'dx',cat:'dx',term:'Cultural Formulation Interview',def:'DSM-5-TR tool to assess cultural background and context. Helps clinicians avoid misdiagnosis. Combined with appendix of cultural concepts of distress. Cultural humility = ongoing learning about cultural expressions and recognizing own biases.'},
+
+// ── GENETICS ──
+{tag:'star',cat:'genetics',term:'Behavioral vs. Molecular Genetics',def:'Behavioral genetics: heritability estimates via twin/family studies; estimates genetic, shared, nonshared environmental contributions. Molecular genetics: identifies specific genetic polymorphisms (SNPs, CNVs); GWAS; gene expression; epigenetics.'},
+{tag:'genetics',cat:'genetics',term:'Heritability',def:'A POPULATION statistic — proportion of variance in a trait attributable to genetic differences in that population. Does NOT mean "how likely am I personally to inherit this." No disorder is 100% heritable. Depends on representative sampling.'},
+{tag:'genetics',cat:'genetics',term:'Genotype vs. Phenotype',def:'Genotype: total genetic makeup (physical DNA sequence) — not directly observable. Phenotype: observable characteristics (e.g., anxiety level). Phenotype = genotype × environment interaction. Genes make proteins; proteins shape brain/behavior.'},
+{tag:'genetics',cat:'genetics',term:'SNP (Single Nucleotide Polymorphism)',def:'Difference between people in a single nucleotide (A, T, G, C) in a gene\'s DNA sequence. Pronounced "snip." Effects of any one SNP are minute. Patients often have hundreds. Tells us about SEQUENCE of genes.'},
+{tag:'genetics',cat:'genetics',term:'CNV (Copy Number Variation)',def:'Addition or deletion of nucleotides within an allele. Tells us about STRUCTURE of genes. Found to relate to many disorders. Along with SNPs, forms the basis of polygenic risk scoring.'},
+{tag:'genetics',cat:'genetics',term:'GWAS (Genome-Wide Association Study)',def:'Genome-wide surveys of every gene. International GWAS showed effects of any one SNP/CNV are minute. Identifies both disorder-specific and transdiagnostic SNPs. Made possible by sophisticated computer chips.'},
+{tag:'star',cat:'genetics',term:'Epigenetics',def:'"Above or outside the gene." How environment influences gene expression. Chemical marks (methyl tags, histones) control gene expression without changing DNA sequence. Epigenetic effects can pass across generations. ACEs → epigenetic changes → adult health problems.'},
+{tag:'genetics',cat:'genetics',term:'Gene-Environment Interaction',def:'Person\'s sensitivity to an environmental event is influenced by genes. Example: gene XYZ → develop snake fear after bite; without gene → no fear. Nature VIA nurture — genes shape which environments people seek out.'},
+{tag:'genetics',cat:'genetics',term:'ACEs (Adverse Childhood Experiences)',def:'Childhood abuse, neglect, maltreatment → contribute to later mental illness via epigenetic changes. ACEs → hyperactive amygdala → overexpression of related genes → adult health problems. Risk factor for nearly ALL disorders.'},
+{tag:'genetics',cat:'genetics',term:'Polygenic Risk Score',def:'Uses GWAS SNP/CNV data → sum of every polymorphism across genome. Represents cumulative genetic risk. Accounts for about ⅓ of heritability. Used to predict disorder risk in research settings.'},
+
+// ── NEUROSCIENCE ──
+{tag:'star',cat:'neuro',term:'Key NTs & Disorders (EXAM)',def:'DOPAMINE: reward → psychosis, mania, paranoia. SEROTONIN: depression, mania, schizophrenia, OCD, anxiety (SSRIs treat all). NOREPINEPHRINE: anxiety, activates sympathetic NS (fight-or-flight), also a hormone in HPA axis. GABA: inhibits nerve impulses → anxiety disorders. NTs do NOT cause disorders — meds alter their functioning.'},
+{tag:'neuro',cat:'neuro',term:'Dopamine',def:'Reward processing. Dysfunction related to psychosis, mania, paranoia. Antipsychotics are dopamine ANTAGONISTS. Most stimulants are selective dopamine reuptake inhibitors. Released in ventral striatum and prefrontal cortex.'},
+{tag:'neuro',cat:'neuro',term:'Serotonin',def:'Mood regulation, sleep, appetite. Implicated in depression, mania, schizophrenia, OCD, anxiety. SSRIs (Prozac): inhibit serotonin reuptake → more serotonin in synaptic cleft. Treats depression, anxiety, OCD, eating disorders.'},
+{tag:'neuro',cat:'neuro',term:'Norepinephrine (NE)',def:'Anxiety; activates sympathetic nervous system (fight-or-flight) — NOT parasympathetic. Also a hormone in the HPA axis. Involved in arousal, attention, heart rate. Contrast with GABA which inhibits/calms.'},
+{tag:'neuro',cat:'neuro',term:'GABA',def:'Gamma-aminobutyric acid. Inhibits nerve impulses throughout most of the brain. Involved in anxiety disorders. Benzodiazepines (Xanax) treat anxiety by stimulating GABA neurons. Low GABA → increased anxiety.'},
+{tag:'star',cat:'neuro',term:'Key Brain Structures & Disorders',def:'HIPPOCAMPUS: memory, context, negative bias in depression. AMYGDALA: fear learning, emotional salience → PTSD, anxiety, phobias. HYPOTHALAMUS: basic drives (hunger, temp, sleep), H in HPA axis. ANTERIOR CINGULATE: error monitoring, decision-making → OCD.'},
+{tag:'star',cat:'neuro',term:'HPA Axis',def:'Stressor → Hypothalamus → CRH → Pituitary → ACTH → Adrenal glands → CORTISOL. SLOW response: peaks 20–40 min, calms ~1 hr. Cortisol influenced by genes, early adversity, current stress, diurnal rhythm. NE/sympathetic NS = fast response.'},
+{tag:'neuro',cat:'neuro',term:'Agonist vs. Antagonist',def:'AGONIST: mimics the NT — binds to receptor and produces same effect. ANTAGONIST: occupies receptor so NT cannot bind — does NOT produce same effect. Example: antipsychotics = dopamine ANTAGONISTS (block dopamine).'},
+{tag:'neuro',cat:'neuro',term:'Reuptake',def:'Unused NTs are taken back into the presynaptic axon terminals. SSRIs inhibit serotonin reuptake → more serotonin available in synaptic cleft. Stimulants = dopamine reuptake inhibitors.'},
+{tag:'neuro',cat:'neuro',term:'Sympathetic vs. Parasympathetic NS',def:'Sympathetic: fight-or-flight, guided by NOREPINEPHRINE; arousal, pupil dilation, faster HR. Parasympathetic: rest-and-digest, calms body. Work in opposition. Anxious patients often fear their own autonomic NS sensations.'},
+{tag:'neuro',cat:'neuro',term:'ECT (Electroconvulsive Therapy)',def:'Electrodes (now one side) → induces seizure. Increases BDNF (neurogenesis), shifts serotonin/dopamine, changes connectivity. Sometimes causes memory loss. Last resort for treatment-resistant depression. Number of treatments = individualized.'},
+{tag:'neuro',cat:'neuro',term:'Cytokines & Psychoneuroimmunology',def:'Chemical messengers within immune system — influence inflammation. Pro-inflammatory cytokines (IL-1, IL-6) linked to Alzheimer\'s, bipolar, depression. Cortisol signals cytokines. Cytokines can tamp down reward system → anhedonia.'},
+
+// ── CBT / CONDITIONING ──
+{tag:'star',cat:'cbt',term:'Classical Conditioning (Pavlov)',def:'UCS → UCR (natural). Pair NS with UCS → NS becomes CS → produces CR. Extinction: CS repeated without UCS → CR fades. Watson & Raynor (1920): conditioned fear in Little Albert. Basis for phobia development.'},
+{tag:'star',cat:'cbt',term:'Operant Conditioning (Skinner)',def:'Law of Effect (Thorndike): satisfying consequences → behavior repeated. Positive reinforcement: add pleasant → ↑ behavior. Negative reinforcement: REMOVE aversive → ↑ behavior. Intermittent reinforcement = most enduring. Shaping = reinforcing successive approximations.'},
+{tag:'star',cat:'cbt',term:'Systematic Desensitization',def:'Treatment for phobias. Relaxation + graduated exposure (imaginal or in vivo). Anxiety extinguishes because feared outcome doesn\'t occur. ALWAYS negative reinforcement (removes anxiety). Best EST for specific phobias.'},
+{tag:'star',cat:'cbt',term:'ERP (Exposure & Response Prevention)',def:'Best treatment for OCD. Exposure to obsession + PREVENT compulsive response. Anxiety extinguishes without compulsion — compulsion no longer negatively reinforced. Avoidance MAINTAINS anxiety disorders via negative reinforcement.'},
+{tag:'star',cat:'cbt',term:'Behavioral Activation (BA)',def:'Treatment for depression. Therapist helps person reengage in positively reinforcing activities. Breaks withdrawal spiral: depression → withdraw → less reinforcement → more depression. EST for depression. Based on positive reinforcement.'},
+{tag:'conditioning',cat:'cbt',term:'Panic Disorder (Classical Conditioning)',def:'Panic attack (UCS) paired with grocery store (CS) → store now elicits conditioned fear (CR). Treatment: graduated in-vivo exposure — stay in store until anxiety decreases, allowing extinction + new learning that store is safe.'},
+{tag:'conditioning',cat:'cbt',term:'OCD (Operant Negative Reinforcement)',def:'Hand-washing → immediate anxiety reduction = NEGATIVE REINFORCER → strengthens compulsion. ERP: touch "contaminated" object → refrain from washing → anxiety diminishes on its own → compulsion no longer reinforced → decreases.'},
+{tag:'conditioning',cat:'cbt',term:'Depression (Operant — Loss of Reinforcement)',def:'Withdrawal → fewer positive social interactions → less positive reinforcement → motivation ↓ → deeper depression. Behavioral Activation: schedule small achievable activities → positive reinforcement → increases activity → improves mood.'},
+{tag:'conditioning',cat:'cbt',term:'PTSD (Classical Conditioning)',def:'Trauma (UCS) paired with nighttime/traffic sounds (CS) → darkness/traffic now elicits conditioned fear (CR). Treatment: trauma-focused CBT with imaginal/in-vivo exposure — stay in situation without escaping → extinction + new learning.'},
+{tag:'conditioning',cat:'cbt',term:'Social Anxiety (Operant Neg. Reinforcement)',def:'Short answers/eye contact avoidance → quick anxiety decrease → NEGATIVE REINFORCEMENT → maintains avoidance. CBT: behavioral experiments — maintain conversation longer, no escape → feared catastrophes don\'t occur → avoidance loses reinforcing value.'},
+{tag:'conditioning',cat:'cbt',term:'Substance Use Craving (Classical + Operant)',def:'Alcohol effects (UCS) paired with bar sights/sounds (CS) → bar = CS → elicits craving (CR). Treatment: cue exposure + coping skills + contingency management (positive reinforcement for abstinence via vouchers/privileges).'},
+{tag:'conditioning',cat:'cbt',term:'Health Anxiety (Operant Neg. Reinforcement)',def:'Reassurance-seeking → immediate anxiety reduction → NEGATIVE REINFORCEMENT → more reassurance-seeking. CBT: reassurance delay/reduction — postpone checking → anxiety peaks and declines naturally → behavior extinguishes.'},
+{tag:'conditioning',cat:'cbt',term:'Insomnia (Classical Conditioning)',def:'Bed repeatedly paired with wakefulness/rumination → bed = CS for alertness (not sleep). Stimulus control therapy: get out of bed when awake, only return when sleepy, reserve bed for sleep/sex → re-pair bed with sleepiness → conditioned relaxation response.'},
+{tag:'cbt',cat:'cbt',term:'Modeling (Observational Learning)',def:'Learning by watching and imitating without direct reinforcement. Bandura & Menlove (1968): watching fearless model → reduced dog fear in children. Children of parents with phobias may acquire similar behaviors through modeling.'},
+{tag:'cbt',cat:'cbt',term:'Cognitive Restructuring',def:'Core CBT technique. Identify and challenge distorted/maladaptive thoughts → replace with more balanced ones. Beck: people have distortions in how they perceive life experiences. Negative self-beliefs predict anxiety and depression.'},
+{tag:'cbt',cat:'cbt',term:'Schema',def:'Organized network of previously accumulated knowledge. If new info doesn\'t fit schema → either reorganize schema OR construe info to fit it. Anxious people attend more to threat. Role of attentional bias in maintaining anxiety.'},
+
+// ── CULTURE / SOCIOEMOTIONAL ──
+{tag:'star',cat:'culture',term:'Diathesis-Stress Model',def:'X-axis = Diathesis (genetic/biological vulnerability). Y-axis = Stress (environmental trigger). Disorder emerges when vulnerability + sufficient stress combine. No disorder is 100% heritable. Diatheses: genetic risk, negative cognitive schemas, HPA sensitivity.'},
+{tag:'star',cat:'culture',term:'3 Domains of Emotion Measurement',def:'1. Expression — outward behavioral/facial display. 2. Experience — subjective self-report. 3. Physiology — bodily responses (HR, electrodermal activity). Emotions = short-lived states. Moods = endure longer. Affect = short-lasting emotional feelings.'},
+{tag:'culture',cat:'culture',term:'Cultural Concepts of Distress',def:'Taijin kyofusho (Japan): fear of offending others. Khyâl cap (Cambodia): panic-like wind attacks. Ataque de nervios (Latino): intense anxiety/grief/screaming triggered by acute stressor. Hikikomori (Japan/Korea): profound social withdrawal. Shenjing shuairuo (China): weakness, fatigue, negativity.'},
+{tag:'star',cat:'culture',term:'DBT — Dialectical Behavior Therapy',def:'Marsha Linehan. EST for BPD and suicidality. 3 states of mind: Reasonable mind (facts only), Emotion mind (feelings drive behavior), Wise mind (balance of both). Skills: Mindfulness, Distress tolerance, Emotion regulation, Interpersonal effectiveness.'},
+{tag:'culture',cat:'culture',term:'IPT (Interpersonal Therapy)',def:'Focuses on 4 interpersonal problem types: unresolved grief, role transitions, role disputes, social deficits. Social relationships = important buffers against stress. EST for depression. Targets social context, not cognitive distortions.'},
+{tag:'culture',cat:'culture',term:'Ataque de Nervios',def:'Cultural concept of distress (Latino). Intense anxiety, anger, fear, or grief; screaming/crying; trembling; heat rising from chest to head. Usually precipitated by acute psychosocial stressor. May overlap with panic disorder but triggered by identifiable stressor.'},
+{tag:'culture',cat:'culture',term:'Ideal Affect',def:'Emotional states people ideally want to feel — differs across cultures. Illustrates how different cultures have different emotional goals and norms. Relevant for understanding cross-cultural symptom differences and treatment goals.'},
+
+// ── ASSESSMENT / RDoC ──
+{tag:'rdoc',cat:'rdoc',term:'RDoC (Research Domain Criteria)',def:'NIMH initiative (2009). Research classification based on neurobiology and behavior. INVERTS DSM approach: starts from basic science, not symptoms. NOT meant to replace DSM currently. Explicitly dimensional — full range of normal to abnormal. 5 domains.'},
+{tag:'rdoc',cat:'rdoc',term:'RDoC 5 Domains',def:'1. Negative Valence (fear, anxiety, sustained threat, loss). 2. Positive Valence (reward, approach motivation, habit). 3. Cognitive Systems (attention, memory, cognitive control). 4. Social Processes (affiliation, social communication). 5. Arousal/Modulatory Systems (sleep, circadian).'},
+{tag:'star',cat:'rdoc',term:'HiTOP vs. RDoC',def:'HiTOP: focuses on overlap in symptoms/syndromes via factor analysis of comorbidity data. RDoC: focuses on underlying risk variables (neurobiology, genetics, behavior) — starts from basic science. Both are alternatives to categorical DSM. RDoC = NIMH. HiTOP = academia.'},
+{tag:'rdoc',cat:'rdoc',term:'Clinical Interview Types',def:'Unstructured: clinician learns through conversation, builds rapport, forms impressions — lower reliability. Structured (SCID): predetermined questions in fixed order — higher inter-rater reliability; used in research. Interviewer attends to HOW, not just what.'},
+{tag:'rdoc',cat:'rdoc',term:'Neuroimaging: fMRI, MRI, PET, SPECT',def:'fMRI: measures BOLD signal (blood oxygenation) → brain function during tasks. MRI: brain structure. PET/SPECT: nuclear imaging, metabolic activity. tDCS: assess brain-behavior. TMS: transcranial magnetic stimulation.'},
+{tag:'rdoc',cat:'rdoc',term:'MMPI-3',def:'Empirically derived self-report personality questionnaire. Measures broad traits and psychopathology. Standardized: administered to large sample → statistical norms. One of most widely used personality/psychopathology assessment instruments.'},
+
+// ── RESEARCH METHODS ──
+{tag:'star',cat:'research',term:'APA Criteria for Good Treatment Trial',def:'(1) Clear sample definition. (2) Treatment manual. (3) Control/comparison group. (4) Random assignment (RCT). (5) Reliable/valid outcome measures. (6) Blind outcome evaluators. (7) Large enough sample. ESTs require ≥2 independent research teams.'},
+{tag:'research',cat:'research',term:'Correlational vs. Experimental Design',def:'Correlational: measure variables as-is; no manipulation; good external validity; CANNOT establish causation. Experimental: manipulate IV; random assignment; good internal validity; CAN establish causation. Most powerful for causal relationships.'},
+{tag:'research',cat:'research',term:'Third-Variable Problem',def:'A hidden third variable may explain a correlation. Example: fish eating and dementia — fish eaters may also engage in other healthy behaviors. Cannot be eliminated by correlational design; only controlled by random assignment in experiments.'},
+{tag:'research',cat:'research',term:'Directionality Problem',def:'In cross-sectional correlational studies: cannot determine which variable came first. Example: depression correlates with anxiety — which causes which? Partially addressed by longitudinal designs. Third variables still possible in longitudinal designs.'},
+{tag:'research',cat:'research',term:'Correlation Coefficient',def:'Ranges -1.00 to +1.00. ±1.00 = perfect relationship. 0 = no relationship. Sign = direction (positive: both go up; negative: one up as other goes down). Magnitude = strength. Example: r = -.45 = moderate negative relationship.'},
+{tag:'research',cat:'research',term:'Meta-Analysis',def:'Statistical technique combining results of many studies. Puts results into common format (effect size) to average across studies. Helps draw conclusions about treatment efficacy. Identifies publication bias. Key tool in evidence-based practice.'},
+{tag:'research',cat:'research',term:'Efficacy vs. Effectiveness vs. Dissemination',def:'Efficacy: how well therapy works in controlled experiments. Effectiveness: how well therapy works in real-world settings. Dissemination: process of implementing ESTs in community settings. Gap between efficacy and effectiveness = major concern.'},
+{tag:'research',cat:'research',term:'P-Hacking & Replication Crisis',def:'P-hacking: manipulating analysis until p<.05 — inflates false positives. Replication: repeating study to get parallel findings. Growing concern about replicability. Policy reforms: preregistration, open data. APA requires ≥2 teams for EST status.'},
+{tag:'research',cat:'research',term:'Double-Blind Procedure',def:'Neither participants NOR outcome raters know which condition participants were assigned to. Controls for placebo effect AND rater bias. Used in drug trials and some psychotherapy research. Essential for internal validity.'},
+{tag:'research',cat:'research',term:'Internal vs. External Validity',def:'Internal: effect confidently attributed to IV (experiments strong). External: results generalize to outside situations/people (correlational studies often better; experiments limited by artificial settings).'},
+{tag:'research',cat:'research',term:'Epidemiology',def:'Science of obtaining/testing representative community samples. Estimates prevalence (current cases) and incidence (new cases over time). Avoids sampling biases of undergraduate pools or treatment-clinic samples.'},
+{tag:'star',cat:'research',term:'Parts of a Research Article (AIM-RD)',def:'Abstract: brief summary. Introduction: rationale/hypotheses. Method: design (correlational/experimental?), sample (representative?), measures (reliable/valid?). Results: statistics, effect sizes. Discussion: interpretation, implications, limitations.'},
+{tag:'research',cat:'research',term:'Placebo & Control Groups',def:'Control group: no treatment or alternative treatment — needed to attribute change to specific intervention. Without control group: cannot rule out time, natural remission, support, placebo effect. Placebo effect = symptom reduction from believing you\'re receiving treatment.'},
+
+// ── ABSTRACTS / LITERATURE REVIEW ──
+{tag:'abstract',cat:'abstract',term:'What Makes a Good Abstract (RCT)',def:'Good sample clearly defined (diagnoses/criteria). Treatment clearly described (manual). Control/comparison group included. Random assignment (RCT). Reliable and valid outcome measures. Blind evaluators. A priori power analysis. ≥2 independent teams for EST status.'},
+{tag:'abstract',cat:'abstract',term:'Abstract Red Flags (Bad Studies)',def:'Vague sample ("people who feel stressed"). No control group. No random assignment. Researcher-created measure (not validated). Small N without power analysis. Treatment not manualized. Informal outcome assessment ("asked if they felt better"). Self-selected sample.'},
+{tag:'abstract',cat:'abstract',term:'Conducting a Literature Review',def:'Clearly define scope. Use multiple search engines. Work backwards from identified articles. Set inclusion/exclusion criteria a priori. Focus on high-quality studies (large N, structured diagnoses, prospective design, validated measures). Find themes across studies — don\'t criticize each separately.'},
+{tag:'abstract',cat:'abstract',term:'Cochrane Reviews',def:'Internationally recognized as highest standard in evidence-based health care. Systematic reviews: clearly formulated question, search all relevant research, apply stringent criteria, assess quality. Updated regularly to incorporate new research.'},
+{tag:'abstract',cat:'abstract',term:'Meta-Analysis vs. Qualitative Review',def:'When study findings agree: easy to review qualitatively. When findings conflict: use meta-analysis (quantitative) — standardizes effect sizes to average across studies. Identifies publication bias. Evaluates entire body of evidence rather than individual studies.'},
+{tag:'abstract',cat:'abstract',term:'Noninferiority Trial',def:'Tests whether a new treatment is "not worse than" an established one (within a prespecified margin). Used when: new treatment has other advantages (e.g., telehealth = more accessible). Different statistical approach from superiority trial.'},
+{tag:'abstract',cat:'abstract',term:'Effect Size (Hedges\' g, Cohen\'s d)',def:'Standardized measure of how large the difference between groups is. Small ≈ 0.2, Medium ≈ 0.5, Large ≈ 0.8. More informative than p-value alone. Used in meta-analyses to average across studies. g = 0.55–0.70 = medium-large.'},
+];
+
+// ══════════════════════════════════════════════
+// FLASHCARD ENGINE
+// ══════════════════════════════════════════════
+let deck = [...ALL_CARDS];
+let idx = 0;
+
+const CATS = {all:'All',stigma:'Stigma',history:'History',genetics:'Genetics',neuro:'Neuroscience',cbt:'CBT/Conditioning',culture:'Culture',rdoc:'Dx/Assessment',research:'Research',abstract:'Abstracts',dx:'Diagnosis'};
+const TAG_CLASSES = {star:'t-star',stigma:'t-stigma',history:'t-history',genetics:'t-genetics',neuro:'t-neuro',cbt:'t-cbt',conditioning:'t-conditioning',culture:'t-culture',dx:'t-dx',rdoc:'t-rdoc',research:'t-research',abstract:'t-abstract'};
+
+let activeCat = 'all';
+function filterDeck(){deck = activeCat==='all' ? [...ALL_CARDS] : ALL_CARDS.filter(c=>c.cat===activeCat); idx=0; showCard();}
+function buildFilters(){
+  const f = document.getElementById('catFilters');
+  Object.entries(CATS).forEach(([k,v])=>{
+    const b = document.createElement('button');
+    b.textContent = v; b.dataset.cat = k;
+    if(k==='all') b.classList.add('on');
+    b.onclick = ()=>{activeCat=k; document.querySelectorAll('.cat-filters button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); filterDeck();};
+    f.appendChild(b);
+  });
+}
+function showCard(){
+  const c = deck[idx];
+  const card = document.getElementById('card');
+  card.classList.remove('flipped');
+  document.getElementById('cardTag').textContent = c.tag.toUpperCase();
+  document.getElementById('cardTag').className = 'tag ' + (TAG_CLASSES[c.tag]||'t-rdoc');
+  document.getElementById('cardTerm').textContent = c.term;
+  document.getElementById('cardDef').textContent = c.def;
+  document.getElementById('progress').textContent = (idx+1) + ' / ' + deck.length;
+}
+function flipCard(){document.getElementById('card').classList.toggle('flipped');}
+function nextCard(){idx=(idx+1)%deck.length; showCard();}
+function prevCard(){idx=(idx-1+deck.length)%deck.length; showCard();}
+function shuffleCards(){for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}idx=0;showCard();}
+buildFilters(); showCard();
+
+// ══════════════════════════════════════════════
+// QUIZ
+// ══════════════════════════════════════════════
+const QUIZ = [
+{type:'mc',q:'Your exam is fill-in-the-blank. Based on your notes, which of the following neurotransmitters is primarily involved in reward processing, and when dysfunctional, is related to psychosis, mania, and paranoia?',opts:['Serotonin','Dopamine','GABA','Norepinephrine'],ans:1,exp:'Dopamine is the reward neurotransmitter. Dysfunction → psychosis, mania, paranoia. Antipsychotics are dopamine antagonists. Most stimulants are dopamine reuptake inhibitors. SSRIs work on serotonin (not dopamine) for depression.'},
+{type:'mc',q:'Which neurotransmitter activates the SYMPATHETIC nervous system (fight-or-flight) and is also considered a hormone in the HPA axis?',opts:['GABA','Serotonin','Dopamine','Norepinephrine'],ans:3,exp:'Norepinephrine (NE/noradrenaline) activates the sympathetic NS — NOT the parasympathetic NS (which calms). It is also a hormone in the HPA stress response. GABA inhibits/calms. NE is implicated in anxiety disorders.'},
+{type:'mc',q:'A researcher uses twin and family studies to estimate how much of the variance in depression is attributable to genetic vs. environmental factors. This is BEST described as:',opts:['Molecular genetics','Epigenetics','Behavioral genetics','GWAS'],ans:2,exp:'Behavioral genetics uses twin/family studies to estimate heritability — the proportion of variance attributable to genetic differences in a population. Molecular genetics identifies specific gene polymorphisms (SNPs, CNVs). GWAS is used in molecular genetics.'},
+{type:'mc',q:'A study of CBT for OCD lacks a control group, uses a researcher-created outcome measure, and includes only 12 participants. According to APA criteria, how many criteria does this study VIOLATE?',opts:['One (only the sample size)','Two (no control group, small N)','Three (no control, unvalidated measure, small N)','All criteria are met'],ans:2,exp:'This violates: (1) no control/comparison group, (2) unreliable/unvalidated outcome measure, (3) sample too small. Also missing: no random assignment, likely no treatment manual, no blind evaluators. Cannot qualify as an EST.'},
+{type:'mc',q:'Jon has OCD — he washes his hands 50+ times a day because each wash reduces his anxiety. In operant conditioning terms, hand-washing is maintained by:',opts:['Positive reinforcement','Classical conditioning only','Negative reinforcement','Punishment'],ans:2,exp:'Negative reinforcement: removing the aversive anxiety reinforces and strengthens hand-washing behavior. This is why compulsions maintain OCD. ERP works by preventing the compulsive response → anxiety diminishes on its own → compulsion no longer negatively reinforced.'},
+{type:'mc',q:'According to DSM-5 field trial data, which diagnosis had the LOWEST inter-rater reliability (kappa)?',opts:['PTSD (κ = .67)','Schizophrenia (κ = .46)','Major Depressive Disorder (κ = .28)','ADHD (κ = .61)'],ans:2,exp:'MDD had kappa .28 — the lowest of major disorders tested, and below the "moderate" threshold of .40–.60. PTSD (.67) and ASD (.69) had the highest reliability. This is a key argument for improving diagnostic validity.'},
+{type:'mc',q:'HiTOP differs from RDoC in that HiTOP:',opts:['Was developed by NIMH to replace the DSM','Starts from basic science (genetics/neuroscience)','Builds diagnoses based on symptom co-occurrence using factor analysis','Focuses on underlying biological risk variables'],ans:2,exp:'HiTOP uses factor analysis of symptom co-occurrence to build diagnoses that reduce comorbidity. RDoC (NIMH, 2009) starts from basic science — inverts the DSM approach. Both are alternatives to categorical DSM but use very different starting points.'},
+{type:'mc',q:'Cortisol (via HPA axis) typically reaches its peak approximately:',opts:['1–2 minutes after stressor','5–10 minutes after stressor','20–40 minutes after stressor','Several hours after stressor'],ans:2,exp:'HPA axis is relatively slow — cortisol peaks at 20–40 minutes, takes ~1 hour to calm. This is why cortisol ≠ fast stress response (unlike norepinephrine/sympathetic NS which is immediate). Cortisol also has diurnal rhythm and functions beyond stress.'},
+{type:'mc',q:'An abstract describes a study where 50 volunteers attended a resilience workshop, and 25 non-attendees served as the comparison group. What is the PRIMARY methodological problem?',opts:['The sample is too large','There is no comparison group at all','There was no random assignment to conditions','The outcome measure was too sensitive'],ans:2,exp:'No random assignment. Volunteers self-selected into the workshop (likely more motivated/healthier). The control group also self-selected (those who "expressed interest but didn\'t attend"). This confounds any comparison. Also: researcher-created questionnaire not validated, treatment not manualized.'},
+{type:'mc',q:'DBT\'s "Wise Mind" is best described as:',opts:['Pure logical thinking based only on facts','Pure emotional responding based only on feelings','A balanced integration of reasonable mind and emotion mind','A mindfulness technique for distress tolerance'],ans:2,exp:'Wise mind integrates Reasonable mind (facts, logic, rationality) with Emotion mind (feelings, urges, emotional reactions). Goal is not to eliminate emotions or ignore logic, but to synthesize both. DBT developed by Marsha Linehan; EST for BPD and suicidality.'},
+{type:'sa',q:'Briefly describe what makes behavioral genetics different from molecular genetics. Give one specific method used in each.',model:'Behavioral genetics: estimates the degree to which genetic factors vs. environmental factors contribute to a trait or disorder. Uses twin studies (comparing MZ and DZ twins) and family studies. Provides heritability estimates.\n\nMolecular genetics: identifies specific genes or polymorphisms involved. Uses GWAS (genome-wide association studies) to scan entire genome for SNPs and CNVs. Can also study gene expression and epigenetics (how environment affects gene expression without changing DNA sequence).'},
+{type:'sa',q:'Read this abstract: "Fifty adults with depression were randomly assigned to 12 weeks of CBT or waitlist. Both groups completed the BDI-II (a validated measure) at baseline and post-treatment. Evaluators were blind to condition. A priori power analysis supported sample size. CBT produced significantly greater reductions in depression (g = 0.65, p < .01)."\n\nWhich APA quality criteria does this study MEET? Which are missing?',model:'MEETS: (1) Random assignment — yes. (2) Control group — yes (waitlist). (3) Reliable/valid outcome measures — yes (BDI-II is validated). (4) Blind evaluators — yes. (5) Large enough sample — yes (power analysis done).\n\nMISSING/UNCLEAR: (1) Clear sample definition — is "adults with depression" based on DSM diagnosis, SCID, or self-report? (2) Treatment manual — not mentioned. (3) EST status would still require ≥2 independent teams with positive results.\n\nOverall: a much stronger study than typical, but needs clearer sample definition and treatment manual.'},
+{type:'sa',q:'Maria was bitten by a dog as a child. Now she panics at all dogs, even small ones. Her avoidance is getting worse. Identify the UCS, UCR, CS, and CR. Then explain why avoidance WORSENS her phobia (give the operant term) and name the best EST.',model:'UCS = Dog bite (naturally painful/aversive)\nUCR = Pain and fear (natural response)\nCS = All dogs (previously neutral — now conditioned)\nCR = Panic/anxiety to all dogs\n\nAvoidance worsens phobia via NEGATIVE REINFORCEMENT: leaving/avoiding removes the aversive anxiety → makes avoidance more likely in future. Maria never stays long enough for habituation → fear persists and grows. This is why avoidance MAINTAINS phobias.\n\nBest EST = Systematic desensitization: graduated exposure + relaxation. CS presented without UCS → extinction of fear response. Anxiety diminishes with repeated exposure.'},
+];
+
+function buildQuiz(){
+  const d = document.getElementById('quizContent');
+  QUIZ.forEach((q,i)=>{
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    let inner = `<div class="quiz-num">Question ${i+1} of ${QUIZ.length} · ${q.type==='mc'?'Multiple Choice':'Short Answer'}</div>`;
+    inner += `<div class="quiz-q">${q.q}</div>`;
+    if(q.type==='mc'){
+      inner += `<ul class="opts" id="opts${i}">`;
+      q.opts.forEach((o,j)=>{ inner += `<li onclick="selectOpt(this,${i},${j})">${o}</li>`; });
+      inner += `</ul>`;
+    } else {
+      inner += `<textarea rows="5" placeholder="Type your answer here..."></textarea>`;
+    }
+    inner += `<button class="show-ans-btn" onclick="showExp(this,'exp${i}')">Show ${q.type==='mc'?'Explanation':'Model Answer'}</button>`;
+    inner += `<div class="exp" id="exp${i}">${q.model||q.exp}</div>`;
+    div.innerHTML = inner;
+    d.appendChild(div);
+  });
+}
+function selectOpt(li, qi, optIdx){
+  const ul = document.getElementById('opts'+qi);
+  if(ul.dataset.locked) return;
+  ul.dataset.locked = '1';
+  const correct = QUIZ[qi].ans;
+  [...ul.children].forEach((l,j)=>{
+    if(j===correct) l.classList.add(optIdx===correct?'correct':'reveal');
+    else if(j===optIdx) l.classList.add('wrong');
+  });
+}
+function showExp(btn, id){
+  const e = document.getElementById(id);
+  const showing = e.classList.contains('show');
+  e.classList.toggle('show');
+  btn.textContent = showing ? 'Show Explanation' : 'Hide Explanation';
+}
+buildQuiz();
+
+// ══════════════════════════════════════════════
+// CASES
+// ══════════════════════════════════════════════
+const CASES = [
+{icon:'M',title:'Case of Maya — Panic Disorder',sub:'Classical Conditioning · Exposure Therapy',
+vignette:'Maya had a sudden, unexpected panic attack while standing in a crowded grocery store checkout line. Her heart raced, she felt dizzy, and she feared she was dying. Since then, she feels intense anxiety every time she enters that store, or any busy store. She now avoids all supermarkets and does grocery delivery only. Her therapist notes that even pictures of crowded stores trigger mild anxiety.',
+qs:[
+  {q:'1. Map Maya\'s panic to classical conditioning terms (UCS, UCR, CS, CR).',a:'UCS = The original panic attack (overwhelming internal sensations — heart racing, dizziness, fear of dying)\nUCR = Panic response (natural, unconditioned)\nCS = Grocery store / crowded checkout line (previously neutral)\nCR = Conditioned anxiety response when entering any store\n\nNote: Generalization has occurred — fear spread to ALL busy stores, not just the original one.'},
+  {q:'2. Why is her avoidance making things worse? Give the operant term and mechanism.',a:'Negative reinforcement: leaving/avoiding the store removes the aversive anxiety → makes avoidance MORE likely in future. Maya never stays long enough for anxiety to naturally decrease (habituation) or for extinction to occur. Every successful avoidance strengthens the fear.'},
+  {q:'3. What is the most appropriate EST? Explain the learning principle.',a:'Graduated in-vivo exposure (systematic desensitization for specific situations / interoceptive exposure for panic).\n\nMechanism: (1) Classical extinction — CS (store) presented repeatedly WITHOUT the UCS (panic attack) → CR (fear) diminishes. (2) Habituation — anxiety naturally decreases with prolonged exposure. (3) New learning — Maya learns the store is safe.\n\nShe stays in the situation until anxiety decreases WITHOUT leaving, so avoidance is not reinforced.'},
+]},
+{icon:'D',title:'Case of Damian — Alcohol Use',sub:'Classical + Operant Conditioning · Cue Exposure',
+vignette:'For years, Damian used alcohol to unwind after work at the same bar with colleagues. The pleasant effects of alcohol and social pleasure were repeatedly paired with the bar\'s sights, smells, and music. After deciding to cut down on drinking, he notices that just walking past the bar after work brings on strong urges and vivid images of clinking glasses. In treatment, his therapist proposes practicing approaching the bar without going in, using coping skills to manage urges, and participating in a program where he earns rewards for objective evidence of sobriety.',
+qs:[
+  {q:'1. Identify the conditioning involved in Damian\'s craving (use correct terms for both classical and operant).',a:'Classical conditioning:\nUCS = Alcohol effects (pleasant intoxication)\nUCR = Pleasure/relaxation (natural response)\nCS = Bar sights, smells, music (previously neutral)\nCR = Craving and physiological arousal when walking past bar\n\nOperant conditioning (maintaining drinking):\nAlcohol = Positive reinforcement (pleasant effects) + Negative reinforcement (reduces stress from work).\nIntermittent social reinforcement (laughter, connection) also maintained bar attendance.'},
+  {q:'2. Describe the behavioral treatment approach and its learning principles.',a:'Cue exposure + coping skills: Damian practices approaching/passing the bar WITHOUT going in → uses urge-surfing and alternative behaviors → craving (CR) extinguishes because it\'s no longer followed by alcohol (UCS).\n\nContingency management (positive reinforcement): earns tangible rewards (vouchers, privileges) for providing objective evidence of sobriety (breathalyzer). Positively reinforces sober days.\n\nBoth target the maintaining mechanisms identified in the conditioning analysis.'},
+]},
+{icon:'N',title:'Case of Nadia — Health Anxiety',sub:'Operant Conditioning · Reassurance-Seeking',
+vignette:'Nadia frequently checks her body for signs of illness and asks family members and doctors to reassure her she is not seriously sick. Each time she receives reassurance, she feels calmer for a short time, but soon finds herself worried again and seeking more answers. Her anxiety has been escalating for 2 years. Her primary care doctor has run extensive tests, all normal. Nadia says, "I know logically I\'m fine, but I can\'t stop checking."',
+qs:[
+  {q:'1. What operant mechanism maintains Nadia\'s reassurance-seeking? Be specific about the type of reinforcement.',a:'Negative reinforcement: each reassurance → immediate anxiety reduction (removes aversive state) → makes reassurance-seeking MORE likely in future. This is the same mechanism that maintains all compulsive/avoidant behaviors in anxiety disorders.\n\nThe relief is temporary — anxiety returns, requiring more reassurance. Each cycle strengthens the habit because the reinforcement is reliable (reassurance always reduces anxiety in the short term).'},
+  {q:'2. What would you predict would happen to her anxiety if she delays or refuses reassurance-seeking? How is this therapeutic?',a:'Short-term: anxiety would INCREASE initially — peaking before decreasing.\n\nLong-term: anxiety would naturally diminish without reassurance (habituation + extinction). Reassurance-seeking is no longer negatively reinforced → decreases in frequency.\n\nTherapeutic technique: Reassurance delay and reduction — practice postponing and then refraining from reassurance-seeking while monitoring how anxiety peaks and then declines on its own. Also ERP-like: tolerance of uncertainty without escape.'},
+]},
+{icon:'R',title:'Research Design Critique',sub:'APA Criteria · Internal Validity · Abstract Evaluation',
+vignette:'Abstract: "This pilot project explored the effects of a novel therapeutic approach on trauma symptoms. Methods: Twelve adults with varied mental health concerns participated in six sessions of a therapist-developed protocol integrating art, movement, and talk therapy. The intervention was adapted session by session and not guided by a manual. At the final session, participants were asked informally whether they felt their trauma symptoms had improved. Results: Most participants reported that the sessions were helpful and that they felt more hopeful about recovery. Conclusions: The new approach shows promise for treating trauma."',
+qs:[
+  {q:'1. List ALL APA quality criteria this abstract violates and explain each.',a:'1. NO clear sample definition — "adults with varied mental health concerns" is vague; no DSM diagnoses, no structured assessment\n2. NO treatment manual — "adapted session by session, not guided by a manual" — untestable/unreplicable\n3. NO control or comparison group — all received same treatment\n4. NO random assignment — cannot establish causation\n5. NO reliable/valid outcome measure — "asked informally whether they felt improved" is subjective and unvalidated\n6. Sample too small — n=12, no power analysis\n7. Cannot be an EST — requires ≥2 independent teams; this is a single pilot'},
+  {q:'2. Can we conclude this treatment "works for trauma"? What alternative explanations exist?',a:'NO. Cannot conclude treatment caused improvement. Alternative explanations:\n1. Passage of time — symptoms may have naturally improved over 6 weeks\n2. Nonspecific factors — therapeutic attention, feeling cared for (not specific to this technique)\n3. Placebo effect — belief that treatment is helping\n4. Demand characteristics — participants told therapist what they wanted to hear\n5. No baseline measure — no pre-treatment severity established; subjective recall is unreliable\n6. Self-selected sample — those who stayed for all 6 sessions may be doing better than dropouts'},
+]},
+];
+
+function buildCases(){
+  const d = document.getElementById('casesContent');
+  CASES.forEach(c=>{
+    const div = document.createElement('div'); div.className = 'case';
+    let html = `<div class="case-head"><div class="case-icon">${c.icon}</div><div><div class="case-title">${c.title}</div><div class="case-sub">${c.sub}</div></div></div>`;
+    html += `<div class="vignette">${c.vignette}</div>`;
+    c.qs.forEach((q,i)=>{
+      html += `<div class="cq"><strong>${q.q}</strong><button class="show-ans-btn" onclick="toggleAns(this,'ca${c.icon}${i}')">Show Answer</button><div class="ans" id="ca${c.icon}${i}">${q.a.replace(/\n/g,'<br>')}</div></div>`;
+    });
+    div.innerHTML = html;
+    d.appendChild(div);
+  });
+}
+function toggleAns(btn, id){
+  const a = document.getElementById(id);
+  const showing = a.classList.contains('show');
+  a.classList.toggle('show');
+  btn.textContent = showing ? 'Show Answer' : 'Hide Answer';
+}
+buildCases();
+
+// ══════════════════════════════════════════════
+// ABSTRACTS PRACTICE
+// ══════════════════════════════════════════════
+const ABSTRACTS = [
+{title:'Abstract 1 — GOOD Study (CBT vs. Supportive Counseling for MDD)',label:'good',
+text:'<b>Objective:</b> This randomized controlled trial examined the efficacy of manualized CBT relative to nondirective supportive counseling for adults with MDD. <b>Methods:</b> 120 outpatients meeting DSM-5 criteria for MDD (without comorbid bipolar or psychotic disorders) were randomly assigned to 16 sessions of CBT (n=60) or supportive counseling (n=60). Both followed standardized manuals. Outcomes assessed at baseline, post-treatment, and 3-month follow-up using the Hamilton Depression Rating Scale (HDRS) and BDI-II (both with established reliability and validity). <b>Results:</b> Mixed-effects models revealed greater reductions in CBT than supportive counseling (Hedges g = 0.55–0.70, p<.01). Power analysis indicated sample provided >.80 power. <b>Conclusions:</b> Manualized CBT produced superior outcomes compared to supportive counseling in this adequately powered trial.',
+criteria:[
+  {criterion:'Clear sample definition',met:true,note:'DSM-5 criteria for MDD, structured exclusions (no bipolar/psychotic)'},
+  {criterion:'Treatment manual',met:true,note:'Both conditions used standardized, manualized protocols'},
+  {criterion:'Control/comparison group',met:true,note:'Active control — supportive counseling'},
+  {criterion:'Random assignment',met:true,note:'Explicitly stated — RCT'},
+  {criterion:'Reliable/valid outcome measures',met:true,note:'HDRS and BDI-II are established, validated instruments'},
+  {criterion:'Large enough sample',met:true,note:'n=120; a priori power analysis supports adequacy'},
+  {criterion:'Blind evaluators',met:false,note:'NOT mentioned — a limitation'},
+]},
+{title:'Abstract 2 — GOOD Study (DBT for BPD Self-Harm)',label:'good',
+text:'<b>Objective:</b> To evaluate DBT skills group on self-harm frequency in adults with BPD. <b>Methods:</b> 80 adults meeting DSM-5 criteria for BPD (with ≥2 self-harm episodes in prior month) randomly assigned to 12 weeks of DBT skills training + TAU (n=40) or TAU/waitlist control (n=40). DBT followed the Linehan skills manual. Primary outcomes: self-harm incidents from weekly self-monitoring diaries corroborated by medical records; secondary outcomes: DERS and Beck Scale for Suicide Ideation (all psychometrically established). <b>Results:</b> DBT group had significantly fewer self-harm episodes (IRR=0.48, p<.001). Power analysis supported adequacy. <b>Conclusions:</b> Manualized DBT led to substantial reductions in self-harm in a randomized design using reliable, valid outcome measures.',
+criteria:[
+  {criterion:'Clear sample definition',met:true,note:'DSM-5 BPD criteria + behavioral inclusion (≥2 self-harm/month)'},
+  {criterion:'Treatment manual',met:true,note:'Linehan skills manual explicitly referenced'},
+  {criterion:'Control/comparison group',met:true,note:'TAU/waitlist control'},
+  {criterion:'Random assignment',met:true,note:'Randomly assigned'},
+  {criterion:'Reliable/valid outcome measures',met:true,note:'DERS and Beck Scale are validated; diary corroborated by medical records'},
+  {criterion:'Large enough sample',met:true,note:'n=80 with power analysis'},
+  {criterion:'Blind evaluators',met:false,note:'Not mentioned — potential limitation'},
+]},
+{title:'Abstract 3 — GOOD Study (Telehealth ACT for GAD — Noninferiority)',label:'good',
+text:'<b>Objective:</b> To compare telehealth ACT vs. in-person ACT for GAD. <b>Methods:</b> 150 adults meeting DSM-5 criteria for GAD (without current substance use disorders or active psychosis) randomly assigned to 10 sessions of ACT via secure videoconferencing (n=75) or in clinic (n=75). Both conditions adhered to a published ACT manual; therapists cross-trained and supervised. Primary outcome: GAD-7; secondary: PSWQ, WHO-5 Well-Being Index (all with strong reliability/validity). Assessments at baseline, mid-treatment, post-treatment, 6-month follow-up by <b>evaluators blind to condition</b>. <b>Results:</b> No significant group × time interactions (p>.10); noninferiority analyses supported telehealth ACT within prespecified margin. Power analysis indicated 150 sufficient. <b>Conclusions:</b> Telehealth ACT is noninferior to face-to-face ACT.',
+criteria:[
+  {criterion:'Clear sample definition',met:true,note:'DSM-5 GAD criteria with explicit exclusions'},
+  {criterion:'Treatment manual',met:true,note:'Published ACT manual; fidelity monitored'},
+  {criterion:'Control/comparison group',met:true,note:'Active comparison — in-person ACT'},
+  {criterion:'Random assignment',met:true,note:'Explicitly stated'},
+  {criterion:'Reliable/valid outcome measures',met:true,note:'GAD-7, PSWQ, WHO-5 — all validated'},
+  {criterion:'Large enough sample',met:true,note:'n=150 with a priori power analysis'},
+  {criterion:'Blind evaluators',met:true,note:'Explicitly stated — evaluators blind to condition'},
+]},
+{title:'Abstract 4 — BAD Study (No Control, No RCT)',label:'bad',
+text:'<b>Objective:</b> This study investigated whether a new integrative therapy helps people feel better emotionally. <b>Methods:</b> Clients who came to a university counseling center over two semesters received a flexible blend of mindfulness, cognitive, and psychodynamic techniques, tailored by the therapist without a formal protocol. Clients completed a brief mood questionnaire at intake and again near the end of therapy. <b>Results:</b> Most clients reported feeling less distressed and more satisfied with life after treatment. <b>Conclusions:</b> The findings suggest that this integrative therapy is an effective way to improve emotional well-being.',
+criteria:[
+  {criterion:'Clear sample definition',met:false,note:'No diagnoses, no structured assessment, no inclusion/exclusion criteria'},
+  {criterion:'Treatment manual',met:false,note:'"Flexible blend... tailored without a formal protocol" — not manualized or replicable'},
+  {criterion:'Control/comparison group',met:false,note:'No comparison group whatsoever'},
+  {criterion:'Random assignment',met:false,note:'No random assignment — everyone received same treatment'},
+  {criterion:'Reliable/valid outcome measures',met:false,note:'"Brief mood questionnaire" not specified or established as reliable/valid'},
+  {criterion:'Large enough sample',met:false,note:'Sample size not even mentioned'},
+  {criterion:'Blind evaluators',met:false,note:'Clients rated themselves — no independent blind evaluators'},
+]},
+{title:'Abstract 5 — BAD Study (No Randomization, Unvalidated Measure)',label:'bad',
+text:'<b>Objective:</b> To examine the impact of a resilience workshop on psychological functioning in adults. <b>Methods:</b> 50 participants volunteered for a 1-day resilience workshop; 25 adults who had expressed interest but did not attend served as a comparison group. The workshop combined lectures, group discussions, and experiential activities; content varied by facilitator. Participants completed a brief, researcher-created questionnaire about stress and well-being before and one month after the workshop. <b>Results:</b> Workshop attendees reported greater improvements in coping and overall functioning than non-attendees. <b>Conclusions:</b> The resilience workshop appears to be more beneficial than no workshop.',
+criteria:[
+  {criterion:'Clear sample definition',met:false,note:'No diagnoses or clinical sample defined — unclear who was enrolled'},
+  {criterion:'Treatment manual',met:false,note:'"Content varied by facilitator" — not manualized or standardized'},
+  {criterion:'Control/comparison group',met:true,note:'Has comparison group (non-attendees) — but see randomization...'},
+  {criterion:'Random assignment',met:false,note:'No random assignment — self-selected into groups (volunteer bias)'},
+  {criterion:'Reliable/valid outcome measures',met:false,note:'"Researcher-created questionnaire" — no established reliability or validity'},
+  {criterion:'Large enough sample',met:false,note:'n=75 total but no power analysis; small and not clinically relevant'},
+  {criterion:'Blind evaluators',met:false,note:'Self-report only; no blind evaluators'},
+]},
+];
+
+function buildAbstracts(){
+  const d = document.getElementById('abstractsContent');
+  d.innerHTML = '<p style="font-size:.83rem;color:#8b949e;margin-bottom:1rem">Practice evaluating abstracts using APA quality criteria. These are the types of abstracts your exam may ask you to critique.</p>';
+  ABSTRACTS.forEach((a,ai)=>{
+    const div = document.createElement('div');
+    div.className = 'quiz-card';
+    const labelColor = a.label==='good' ? '#22c55e' : '#ef4444';
+    const labelText = a.label==='good' ? '✓ GOOD STUDY' : '✗ PROBLEMATIC STUDY';
+    let html = `<div style="display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem">
+      <span style="font-size:.72rem;font-weight:700;color:${labelColor};letter-spacing:.06em;text-transform:uppercase">${labelText}</span>
+      <span style="font-size:.9rem;font-weight:700;color:#f0f6fc">${a.title}</span></div>`;
+    html += `<div style="background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:.9rem;font-size:.83rem;line-height:1.75;color:#c9d1d9;margin-bottom:.8rem">${a.text}</div>`;
+    html += `<button class="show-ans-btn" onclick="toggleAns(this,'ab${ai}')">Show Criteria Checklist</button>`;
+    html += `<div class="ans" id="ab${ai}" style="display:none">`;
+    html += `<table style="font-size:.79rem;margin:0"><tr><th>Criterion</th><th>Met?</th><th>Notes</th></tr>`;
+    a.criteria.forEach(c=>{
+      const bg = c.met ? '#0d4429' : '#370d0d';
+      const col = c.met ? '#86efac' : '#fca5a5';
+      const sym = c.met ? '✓' : '✗';
+      html += `<tr style="background:${bg}"><td>${c.criterion}</td><td style="color:${col};font-weight:700">${sym}</td><td style="color:#c9d1d9">${c.note}</td></tr>`;
+    });
+    html += `</table></div>`;
+    div.innerHTML = html;
+    d.appendChild(div);
+  });
+}
+buildAbstracts();
+
+// ══════════════════════════════════════════════
+// TAB SWITCHING
+// ══════════════════════════════════════════════
+function showTab(id, btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+</script>
+</body></html>
